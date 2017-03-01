@@ -13,6 +13,9 @@ In order to quickly export all QLACK repos we provide a few utility scripts unde
 ### Third-party contributions
 You may fork the repo you want to contribute and issue Pull Requests against the `master` branch. A team member will promptly review your PR and either merge it or suggest additional changes.
 
+### Version check
+Please note that after we have tagged a particular release *we do not* automatically bump the version attribute of the respective `pom.xml` to `-SNAPSHOT`. This is to ease future releases and to avoid releasing new versions with no changes. So, before you push your changes to any repo, *please check* that the project for which you are about to push your commit is on `-SNAPSHOT` status; if it is not, please push the updated `pom.xml` as part of your push.
+
 ## Release process
 1. Make sure you have the latest commits from all `master` branches.
 2. Update `-SNAPSHOT` project artifacts to releases, e.g. `mvn versions:set -DnewVersion=2.0.0`
