@@ -20,7 +20,7 @@ Please note that after we have tagged a particular release *we do not* automatic
 1. Make sure you have the latest commits from all `master` branches.
 2. Update `-SNAPSHOT` project artifacts to releases, e.g. `mvn versions:set -DnewVersion=2.0.0`
 3. Update QLACK dependencies in all modules to use the new releases, e.g. `mvn versions:use-releases -Dincludes=com.eurodyn.qlack2*`
-4. Verify that no `-SNAPSHOT` references exist, e.g. `grep -R --include="pom.xml" SNAPSHOT`
+4. Verify that no `-SNAPSHOT` references exist, e.g. `grep -R --include="pom.xml" SNAPSHOT .`
 5. Build and make sure all tests pass.
 6. Commit in your local `master` and push.
 7. Git tag with the new version, push your tag.
