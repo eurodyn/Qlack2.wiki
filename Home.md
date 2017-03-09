@@ -1,6 +1,6 @@
 # Development and Releases workflow
 
-Our Git workflow is based on the [Trunk/Cactus workflow](https://barro.github.io/2016/02/a-succesful-git-branching-model-considered-harmful). We have, obviously, considered other workflows including the infamous [A successful Git branching model](http://nvie.com/posts/a-successful-git-branching-model/), however with a highly dynamic team of developers of various levels of experience, GitFlow, was not the easiest thing to explain.
+Our Git workflow is based on the [Trunk/Cactus workflow](https://barro.github.io/2016/02/a-succesful-git-branching-model-considered-harmful). We have, obviously, considered other workflows including the infamous [A successful Git branching model](http://nvie.com/posts/a-successful-git-branching-model/), however with a highly dynamic team of contributors of various levels of experience, GitFlow was not the easiest thing to introduce.
 
 ## Development
 ### QLACK team members
