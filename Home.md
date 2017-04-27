@@ -8,22 +8,8 @@ _This is for long-term contributors, being members of the QLACK Development team
 
 If you want to use any QLACK module for development, you simply `clone` the `master` branch of the respective repo. Since `master` is the default branch name in Git (unless you specify otherwise) there is nothing special here other than e.g. `git clone https://github.com/eurodyn/Qlack2.git`.
 
-In order to quickly export all QLACK repos we provide a few utility scripts under [QLACK-GHUtils](https://github.com/eurodyn/Qlack2-GHUtils). If you're on Windows, we strongly recommend [Cygwin](https://www.cygwin.com/) or similar.
-
 ### Third-party contributions
 You may fork the repo you want to contribute and issue Pull Requests against the `master` branch. A team member will promptly review your PR and either merge it or suggest additional changes.
-
-### Version check
-Please note that after we have tagged a particular release *we do not* automatically bump the version attribute of the respective `pom.xml` to `-SNAPSHOT`. This is to ease future releases and to avoid releasing new versions with no changes. So, before you push your changes to any repo, *please check* that the project for which you are about to push your commit is on `-SNAPSHOT` status; if it is not, please push the updated `pom.xml` as part of your push.
-
-## Release process
-1. Make sure you have the latest commits from all `master` branches.
-2. Update `-SNAPSHOT` project artifacts to releases, e.g. `mvn versions:set -DnewVersion=2.0.0`
-3. Update QLACK dependencies in all modules to use the new releases, e.g. `mvn versions:use-releases -Dincludes=com.eurodyn.qlack2*`
-4. Verify that no `-SNAPSHOT` references exist, e.g. `grep -R --include="pom.xml" SNAPSHOT .`
-5. Build and make sure all tests pass.
-6. Commit in your local `master` and push.
-7. Git tag with the new version, push your tag.
 
 ## Patches & Hotfixes
 To create a patch or a hotfix for a previous version:
@@ -34,3 +20,43 @@ To create a patch or a hotfix for a previous version:
 4. Commit your changes to 2.1.0.1.
 5. Push 2.1.0.1 branch.
 6. Git tag 2.1.0.1 and push your tag.
+
+## Release process
+We release regularly and automatically publish all our releases on [Maven Central](http://maven.org). From the time of building and publishing a release expect at least a couple of hours before it becomes available/searchable in Maven Central.
+
+Publishing to Maven Central is incorporated into our build process via a `release` profile, so there is not much you should manually execute. However, to be able to publish you need some extra, one-off setup (contact the team on #qlack channel for assistance):
+
+1. During publishing you will automatically create tags and push those tags. So, you should be able to access GitHub via SSH keys, so you need to have your public key uploaded on GitHub.
+2. All release artifacts are GPG-signed. You need to have the private-key as well as the password to use it.
+3. Configure your `settings.xml` to contain an entry for the GPG password:
+```
+<server>
+  <id>gpg.passphrase.qlack</id>
+  <passphrase>FOOBAR</passphrase>
+</server>
+```
+4. Request an account on for the Sonatype server we are using as an intermediary for publishing to Maven Central.
+5. Configure your `settings.xml` to contain an entry for the Sonatype server we are using as an intermediary for publishing to Maven Central:
+```
+<server>
+  <id>ossrh</id>
+  <username>FOO</username>
+  <password>BAR</password>
+</server>
+```
+
+Once the above conditions are met you are ready to publish QLACK to Maven Central:
+
+1. Make sure you have all latest sources. If necessary, commit, merge, and push changes.
+2. `mvn release:clean release:prepare -Prelease`
+3. `mvn release:perform -Prelease`
+
+### Rollback a release
+To rollback a release, in case something went wrong during your maven build, you may issue:
+`mvn release:rollback -Prelease`.
+
+In addition to the above you should also:
+
+1. Delete the newly created tag for the unsuccessful release on GitHub.
+2. Delete the newly created tag for the unsuccessful release on your local repo.
+3. If your local versions did not fully revert, you can manually set the old version back with `mvn versions:set -DnewVersion=X.Y.Z-SNAPSHOT`
