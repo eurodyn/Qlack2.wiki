@@ -35,7 +35,7 @@ Publishing to Maven Central is incorporated into our build process via a `releas
   <passphrase>FOOBAR</passphrase>
 </server>
 ```
-4. Request an account on for the Sonatype server we are using as an intermediary for publishing to Maven Central.
+4. Request an account on for the [Sonatype server](https://oss.sonatype.org/) we are using as an intermediary for publishing to Maven Central.
 5. Configure your `settings.xml` to contain an entry for the Sonatype server we are using as an intermediary for publishing to Maven Central:
 ```
 <server>
