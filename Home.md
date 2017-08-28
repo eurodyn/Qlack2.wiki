@@ -44,6 +44,7 @@ Publishing to Maven Central is incorporated into our build process via a `releas
   <password>BAR</password>
 </server>
 ```
+6. Request PGP keys.
 
 Once the above conditions are met you are ready to publish QLACK to Maven Central:
 
