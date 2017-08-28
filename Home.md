@@ -60,4 +60,6 @@ In addition to the above you should also:
 
 1. Delete the newly created tag for the unsuccessful release on GitHub.
 2. Delete the newly created tag for the unsuccessful release on your local repo.
-3. If your local versions did not fully revert, you can manually set the old version back with `mvn versions:set -DnewVersion=X.Y.Z-SNAPSHOT`
+3. If your local versions did not fully revert, you can manually set the old version back with 
+* `mvn versions:set -DnewVersion=X.Y.Z-SNAPSHOT`
+* `mvn versions:commit`
