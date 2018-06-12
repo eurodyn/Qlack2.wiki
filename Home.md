@@ -26,7 +26,7 @@ We release regularly and automatically publish all our releases on [Maven Centra
 
 Publishing to Maven Central is incorporated into our build process via a `release` profile, so there is not much you should manually execute. However, to be able to publish you need some extra, one-off setup (contact the team on #qlack channel for assistance):
 
-1. During publishing you will automatically create tags and push those tags. So, you should be able to access GitHub via SSH keys, so you need to have your public key uploaded on GitHub.
+1. During publishing you will automatically create tags and push those tags. So, you should be able to access GitHub via SSH keys, so you need to have your public key uploaded on GitHub, see [connecting-to-github-with-ssh](https://help.github.com/articles/connecting-to-github-with-ssh/).
 2. All release artifacts are GPG-signed. You need to have the private-key as well as the password to use it.
 3. Configure your `settings.xml` to contain an entry for the GPG password:
 ```
